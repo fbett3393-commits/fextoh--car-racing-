@@ -1,844 +1,643 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>FÉXTØH REAL RACING 3D</title><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
- user-select:none;
-}
-body{
- background:#080d17;
- color:white;
- font-family:Arial,sans-serif;
- overflow:hidden;
-}
-button{
- cursor:pointer;
- border:none;
- font-weight:bold;
-}
-#garage{
- position:fixed;
- inset:0;
- background:linear-gradient(145deg,#080d17,#17283c,#080d17);
- z-index:10;
- display:flex;
- flex-direction:column;
- align-items:center;
- padding:20px;
- overflow-y:auto;
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+body{background:#080d16;color:white;font-family:Arial;overflow:hidden}
+button{border:0;cursor:pointer;font-weight:bold}
+:root{--orange:#ff8c00;--panel:#101e30}
+.hidden{display:none!important}
+
+/* GENERAL */
+.screen{
+ position:fixed;inset:0;overflow:auto;
+ background:linear-gradient(140deg,#080d16,#17283d,#080d16);
 }
 .logo{
- color:#ff8c00;
- font-size:25px;
- font-weight:900;
- margin:12px;
- letter-spacing:2px;
- text-align:center;
+ color:var(--orange);font-size:26px;font-weight:1000;
+ letter-spacing:2px;text-align:center;padding:20px 5px;
 }
-.subtitle{
- color:#aab6c7;
- font-size:12px;
- letter-spacing:3px;
+.sub{text-align:center;color:#9daec2;font-size:11px;letter-spacing:3px}
+.title{text-align:center;font-size:25px;margin:20px}
+.btn{
+ background:var(--orange);color:#101010;
+ padding:14px 20px;border-radius:9px;font-size:14px;
 }
-.garage-title{
- margin-top:25px;
- font-size:27px;
-}
-.car-display{
- width:100%;
- max-width:550px;
- height:210px;
- margin:15px auto;
- border-radius:18px;
- background:linear-gradient(135deg,#23374e,#101824);
- border:1px solid #40536b;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:90px;
- position:relative;
-}
-.car-display small{
- position:absolute;
- bottom:12px;
- font-size:11px;
- color:#b6c5d8;
-}
-.car-name{
- font-size:26px;
- color:#ff9b22;
- margin:10px;
-}
-.car-info{
- display:flex;
- gap:15px;
- margin:12px;
-}
-.info-box{
- background:#17283c;
- padding:12px 20px;
- border-radius:10px;
- text-align:center;
- min-width:100px;
-}
-.info-box strong{
- display:block;
- color:#ff9b22;
- margin-top:5px;
-}
-.select-buttons{
- display:flex;
- gap:15px;
- margin:15px;
-}
-.select-buttons button{
- background:#263b55;
- color:white;
- padding:13px 25px;
+.btn2{
+ background:#263b55;color:white;padding:13px 18px;
  border-radius:9px;
- font-size:15px;
 }
-.color-title{
- margin:10px;
- color:#b8c5d5;
+.panel{
+ background:#14243a;border:1px solid #354b64;
+ border-radius:14px;padding:16px;margin:10px;
 }
-.colors{
- display:flex;
- gap:12px;
- margin:10px;
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;width:95%;max-width:600px;margin:auto;
 }
-.color{
- width:30px;
- height:30px;
- border-radius:50%;
- border:2px solid white;
+.card{
+ background:#182b43;border:1px solid #354a63;
+ border-radius:12px;padding:17px;text-align:center;
 }
-#selectCar{
- background:#ff8c00;
- color:#101010;
- width:85%;
- max-width:350px;
- padding:16px;
- border-radius:12px;
- font-size:17px;
- margin-top:15px;
+.card strong{display:block;color:var(--orange);margin:8px}
+.center{text-align:center}
+.small{font-size:12px;color:#aab9ca}
+input,select{
+ background:#17283c;color:white;padding:12px;
+ border:1px solid #526780;border-radius:8px;
 }
+
+/* MAIN MENU */
+#menu{padding-bottom:40px}
+.menu-car{
+ font-size:100px;text-align:center;padding:25px;
+}
+.menu-buttons{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;max-width:500px;width:92%;margin:20px auto;
+}
+.menu-buttons button{
+ background:#172a43;color:white;padding:18px 5px;
+ border-radius:10px;border:1px solid #405674;
+}
+.menu-buttons button:first-child{
+ background:var(--orange);color:#111;
+}
+.footer{text-align:center;color:#72849b;font-size:11px;padding:20px}
+
+/* GARAGE */
+#garage{padding-bottom:35px}
+.garage-display{
+ width:90%;max-width:550px;height:210px;margin:20px auto;
+ border-radius:18px;background:linear-gradient(135deg,#243a55,#101b2c);
+ display:flex;justify-content:center;align-items:center;
+ position:relative;border:1px solid #52667e;
+}
+#garageCanvas{width:100%;height:100%;display:block}
+.car-details{text-align:center;margin:15px}
+.car-details h2{color:var(--orange)}
+.color-row{display:flex;justify-content:center;gap:12px;margin:15px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid white}
+.garage-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* GAME */
 #game{
- display:none;
- position:fixed;
- inset:0;
- background:#151c25;
+ position:fixed;inset:0;background:#111;
+ overflow:hidden;
 }
-#gameCanvas{
- width:100%;
- height:100%;
- display:block;
-}
+#gameCanvas{position:absolute;width:100%;height:100%;display:block}
 .topbar{
- position:absolute;
- top:10px;
- left:10px;
- right:10px;
- display:flex;
- justify-content:space-between;
- pointer-events:none;
+ position:absolute;top:8px;left:8px;right:8px;
+ display:flex;justify-content:space-between;gap:5px;
 }
 .topbar button{
- pointer-events:auto;
- padding:10px;
- border-radius:8px;
- background:#111d2b;
- color:white;
+ background:#101d2dcc;color:white;padding:10px;
+ border-radius:7px;font-size:11px;
 }
 .hud{
- position:absolute;
- top:65px;
- left:15px;
- background:#07111dcc;
- padding:12px;
- border-radius:12px;
+ position:absolute;top:55px;left:10px;
+ background:#07111ddd;padding:12px;border-radius:10px;
  min-width:115px;
 }
-.speed{
- font-size:32px;
- font-weight:bold;
- color:#ff9800;
+#speed{font-size:32px;color:var(--orange);font-weight:bold}
+.hud small{color:#a9b7c9;font-size:10px}
+.rightHud{
+ position:absolute;top:55px;right:10px;
+ background:#07111ddd;padding:12px;border-radius:10px;
+ text-align:right;font-size:11px;
 }
-.hud small{
- color:#b5c3d4;
-}
-.right-hud{
- position:absolute;
- top:65px;
- right:15px;
- text-align:right;
- background:#07111dcc;
- padding:12px;
- border-radius:12px;
-}
-#controls{
- position:absolute;
- bottom:15px;
- left:10px;
- right:10px;
- display:flex;
- justify-content:space-between;
- align-items:end;
-}
-.steering{
- width:110px;
- height:110px;
- border:9px solid #b7bdc5;
- border-radius:50%;
- background:#101b2a99;
- display:flex;
- justify-content:center;
- align-items:center;
- color:white;
- font-size:13px;
- font-weight:bold;
- touch-action:none;
-}
-.pedals{
- display:flex;
- gap:10px;
- align-items:end;
-}
-.pedal{
- width:75px;
- height:90px;
- border-radius:12px;
- color:white;
- background:#1d3048dd;
- border:2px solid #71839a;
- font-size:13px;
- touch-action:none;
-}
-.accel{
- background:#176d3b;
-}
-.brake{
- background:#9c2727;
-}
-.nitro{
- background:#075c9c;
-}
-.active{
- filter:brightness(1.6);
- transform:scale(.96);
-}
-#gear{
- position:absolute;
- bottom:125px;
- right:15px;
- display:flex;
- gap:5px;
-}
-#gear button{
- padding:9px;
- border-radius:6px;
- background:#1a2d43;
- color:white;
-}
-#gear button.selected{
- background:#ff8c00;
- color:black;
+.dash{
+ position:absolute;top:155px;left:10px;
+ background:#07111dcc;padding:10px;border-radius:8px;
+ font-size:11px;line-height:1.8;
 }
 #message{
- position:absolute;
- top:45%;
- width:100%;
- text-align:center;
- font-size:26px;
- font-weight:bold;
- text-shadow:0 3px 8px black;
- pointer-events:none;
+ position:absolute;top:43%;width:100%;
+ text-align:center;font-size:25px;font-weight:bold;
+ text-shadow:0 3px 8px black;pointer-events:none;
 }
-@media(max-height:450px){
- .steering{width:85px;height:85px}
- .pedal{height:70px;width:65px}
- #controls{bottom:8px}
- #gear{bottom:95px}
- .hud{top:55px}
+.controls{
+ position:absolute;bottom:12px;left:10px;right:10px;
+ display:flex;justify-content:space-between;align-items:end;
 }
-</style></head><body><!-- GARAGE --><div id="garage"><div class="logo">FÉXTØH REAL RACING</div>
-<div class="subtitle">THE ULTIMATE DRIVING EXPERIENCE</div><h2 class="garage-title">🏁 CAR GARAGE</h2><div class="car-display" id="carDisplay">
-🚘
-<small>YOUR SELECTED VEHICLE</small>
-</div><div class="car-name" id="carName">LAMBORGHINI</div><div class="car-info">
- <div class="info-box">
-  MAX SPEED
-  <strong id="carSpeed">320 KM/H</strong>
- </div>
- <div class="info-box">
-  POWER
-  <strong id="carPower">650 HP</strong>
- </div>
-</div><div class="select-buttons">
-<button onclick="previousCar()">❮ PREVIOUS</button>
-<button onclick="nextCar()">NEXT ❯</button>
-</div><div class="color-title">CHOOSE YOUR CAR COLOUR</div>
-<div class="colors">
- <button class="color" style="background:red" onclick="changeColor('red')"></button>
- <button class="color" style="background:blue" onclick="changeColor('blue')"></button>
- <button class="color" style="background:white" onclick="changeColor('white')"></button>
- <button class="color" style="background:black" onclick="changeColor('black')"></button>
- <button class="color" style="background:orange" onclick="changeColor('orange')"></button>
- <button class="color" style="background:lime" onclick="changeColor('lime')"></button>
-</div><button id="selectCar" onclick="startGame()">SELECT CAR & START RACE 🏎️</button>
-
-<p style="margin:20px;color:#8fa1b7;font-size:11px;text-align:center">
-FÉXTØH GAMING STUDIO<br>
-POWERED BY FÉXTØH FG
-</p></div><!-- GAME --><div id="game"><canvas id="gameCanvas"></canvas>
+.steer{
+ width:105px;height:105px;border:9px solid #b8c1cb;
+ border-radius:50%;background:#111c2ccc;
+ display:flex;align-items:center;justify-content:center;
+ font-size:12px;font-weight:bold;touch-action:none;
+}
+.pedals{display:flex;gap:7px;align-items:end}
+.pedal{
+ width:65px;height:82px;border-radius:10px;
+ color:white;background:#233b57;border:2px solid #72859b;
+ font-size:11px;touch-action:none;
+}
+#accelerator{background:#126b39}
+#brake{background:#992929}
+#nitro{background:#075c9b}
+#handbrake{background:#75420b}
+#gearBox{
+ position:absolute;bottom:115px;right:10px;
+ display:flex;gap:5px;
+}
+#gearBox button{
+ background:#182d45;color:white;padding:9px;
+ border-radius:6px;
+}
+#gearBox .active{background:var(--orange);color:black}
+.gameExtra{
+ position:absolute;bottom:115px;left:10px;
+ display:flex;gap:5px;
+}
+.gameExtra button{
+ background:#152941;color:white;padding:9px;
+ border-radius:6px;font-size:11px;
+}
+@media(max-height:430px){
+ .steer{width:75px;height:75px}
+ .pedal{height:65px;width:53px;font-size:9px}
+ .controls{bottom:5px}
+ #gearBox{bottom:85px}
+ .gameExtra{bottom:85px}
+ .dash{top:145px}
+}
+</style></head><body><!-- MAIN MENU --><section id="menu" class="screen"><div class="logo">FÉXTØH REAL RACING</div>
+<div class="sub">ULTIMATE DRIVING SIMULATOR</div><div class="menu-car">🏎️</div><h2 class="title">WELCOME RACER</h2><div class="panel center">
+ <h3 id="welcome">PLAYER 1</h3>
+ <p class="small" style="margin:8px">YOUR RACING JOURNEY STARTS HERE</p>
+ <p>💰 <span id="coins">1000</span> COINS</p>
+</div><div class="menu-buttons">
+ <button onclick="openGarage()">🏎️ CAR GARAGE</button>
+ <button onclick="startGame('free')">🌍 FREE DRIVE</button>
+ <button onclick="startGame('time')">⏱ TIME TRIAL</button>
+ <button onclick="startGame('traffic')">🚦 TRAFFIC RACE</button>
+ <button onclick="startGame('career')">🏆 CAREER MODE</button>
+ <button onclick="openSettings()">⚙️ SETTINGS</button>
+ <button onclick="openProfile()">👤 PROFILE</button>
+ <button onclick="showHelp()">🎮 HOW TO PLAY</button>
+</div><div class="footer">POWERED BY FÉXTØH FG<br>FÉXTØH GAMING STUDIO</div>
+</section><!-- GARAGE --><section id="garage" class="screen hidden"><div class="logo">FÉXTØH GARAGE</div>
+<h2 class="title">SELECT YOUR CAR</h2><div class="garage-display">
+ <canvas id="garageCanvas"></canvas>
+</div><div class="car-details">
+ <h2 id="carName">LAMBORGHINI</h2>
+ <p id="carDescription" class="small">SPORTS CAR</p>
+</div><div class="grid">
+ <div class="card">MAX SPEED<strong id="carSpeed">320 KM/H</strong></div>
+ <div class="card">ENGINE<strong id="carPower">650 HP</strong></div>
+ <div class="card">LEVEL<strong id="carLevel">1</strong></div>
+ <div class="card">UPGRADE<strong id="upgradeCost">FREE</strong></div>
+</div><h3 class="center" style="margin-top:20px">CHOOSE COLOUR</h3><div class="color-row">
+ <button class="swatch" style="background:red" onclick="chooseColor('red')"></button>
+ <button class="swatch" style="background:blue" onclick="chooseColor('blue')"></button>
+ <button class="swatch" style="background:white" onclick="chooseColor('white')"></button>
+ <button class="swatch" style="background:black" onclick="chooseColor('black')"></button>
+ <button class="swatch" style="background:orange" onclick="chooseColor('orange')"></button>
+ <button class="swatch" style="background:lime" onclick="chooseColor('lime')"></button>
+ </div><div class="garage-actions">
+ <button class="btn2" onclick="previousCar()">❮ PREVIOUS</button>
+ <button class="btn2" onclick="nextCar()">NEXT ❯</button>
+ <button class="btn2" onclick="upgradeCar()">⬆ UPGRADE</button>
+</div><div class="center" style="margin:20px">
+ <button class="btn" onclick="backMenu()">BACK TO MENU</button>
+</div>
+</section><!-- SETTINGS --><section id="settings" class="screen hidden">
+<div class="logo">GAME SETTINGS</div>
+<h2 class="title">CUSTOMIZE GAME</h2><div class="panel">
+ <p>Graphics Quality</p>
+ <select id="quality">
+  <option value="low">Low - Better performance</option>
+  <option value="medium" selected>Medium</option>
+  <option value="high">High</option>
+ </select>
+</div><div class="panel">
+ <p>Transmission</p>
+ <select id="transmission">
+  <option value="auto">Automatic</option>
+  <option value="manual">Manual</option>
+ </select>
+</div><div class="panel">
+ <p>Weather</p>
+ <select id="weather">
+  <option value="day">Sunny Day</option>
+  <option value="night">Night</option>
+  <option value="rain">Rainy</option>
+ </select>
+</div><div class="panel">
+ <p>Environment</p>
+ <select id="environment">
+  <option value="highway">Highway</option>
+  <option value="city">City</option>
+  <option value="mountain">Mountain</option>
+  <option value="desert">Desert</option>
+  <option value="circuit">Racing Circuit</option>
+ </select>
+</div><div class="center" style="margin:20px">
+ <button class="btn" onclick="backMenu()">SAVE SETTINGS</button>
+</div>
+</section><!-- PROFILE --><section id="profile" class="screen hidden">
+<div class="logo">RACER PROFILE</div>
+<h2 class="title">PLAYER INFORMATION</h2><div class="panel center">
+ <h2>🏁 PLAYER</h2>
+ <input id="playerName" placeholder="Enter your player name">
+ <p style="margin:15px">Total Coins: <strong id="profileCoins">1000</strong></p>
+ <p>Selected Car: <strong id="profileCar">LAMBORGHINI</strong></p>
+ <p>Best Distance: <strong id="bestDistance">0 KM</strong></p>
+ <p>Races Played: <strong id="racesPlayed">0</strong></p>
+ <button class="btn" style="margin-top:15px" onclick="saveProfile()">SAVE PROFILE</button>
+</div><div class="center">
+ <button class="btn2" onclick="backMenu()">BACK</button>
+</div>
+</section><!-- GAME --><section id="game" class="hidden"><canvas id="gameCanvas"></canvas>
 
 <div class="topbar">
- <button onclick="goGarage()">🏠 GARAGE</button>
- <button onclick="togglePause()" id="pauseBtn">⏸ PAUSE</button>
+ <button onclick="exitGame()">🏠 MENU</button>
+ <button onclick="togglePause()" id="pauseButton">⏸ PAUSE</button>
  <button onclick="changeCamera()">📷 CAMERA</button>
 </div><div class="hud">
- <div class="speed" id="speed">0</div>
+ <div id="speed">0</div>
  <small>KM/H</small>
- <div style="margin-top:8px;font-size:12px" id="gearDisplay">GEAR: D</div>
-</div><div class="right-hud">
- <div style="color:#ff9800;font-size:13px">FÉXTØH RACING</div>
- <div id="raceCar" style="font-size:12px;margin-top:7px">CAR</div>
- <div id="distance" style="font-size:12px;margin-top:7px">0 KM</div>
-</div><div id="message">READY TO RACE?</div><div id="gear">
+ <hr style="margin:7px 0;border-color:#43546b">
+ <div id="gearText">GEAR: D</div>
+ <small id="modeText">FREE DRIVE</small>
+</div><div class="rightHud">
+ <div style="color:orange">FÉXTØH RACING</div>
+ <div id="raceName">LAMBORGHINI</div>
+ <div id="raceTimer">00:00</div>
+ <div id="lap">LAP 1/3</div>
+</div><div class="dash">
+ RPM: <span id="rpm">800</span><br>
+ FUEL: <span id="fuel">100%</span><br>
+ ENGINE: <span id="temperature">85°C</span><br>
+ DISTANCE: <span id="gameDistance">0 KM</span><br>
+ NITRO: <span id="nitroLevel">100%</span>
+</div><div id="message">READY?</div><div class="gameExtra">
+ <button onclick="toggleLights()">💡 LIGHTS</button>
+ <button onclick="signal('left')">⬅ SIGNAL</button>
+ <button onclick="signal('right')">➡ SIGNAL</button>
+ <button onclick="horn()">📢 HORN</button>
+</div><div id="gearBox">
  <button onclick="setGear('R')">R</button>
  <button onclick="setGear('N')">N</button>
- <button class="selected" onclick="setGear('D')">D</button>
-</div><div id="controls"> <div class="steering" id="steering">STEER</div> <div class="pedals">
-  <button class="pedal nitro" id="nitro">NITRO ⚡</button>
-  <button class="pedal brake" id="brake">BRAKE</button>
-  <button class="pedal accel" id="accelerator">ACCELERATE</button>
- </div></div></div><script>
+ <button onclick="setGear('D')">D</button>
+ <button onclick="setGear('1')">1</button>
+ <button onclick="setGear('2')">2</button>
+ <button onclick="setGear('3')">3</button>
+ <button onclick="setGear('4')">4</button>
+ <button onclick="setGear('5')">5</button>
+ <button onclick="setGear('6')">6</button>
+</div><div class="controls">
+ <div class="steer" id="steering">STEER</div> <div class="pedals">
+  <button class="pedal" id="handbrake">HANDBRAKE</button>
+  <button class="pedal" id="nitro">NITRO ⚡</button>
+  <button class="pedal" id="brake">BRAKE</button>
+  <button class="pedal" id="accelerator">ACCEL</button>
+ </div>
+</div></section><script>
 
-// CAR SELECTION
+// =================================
+// PLAYER DATA AND CAR COLLECTION
+// =================================
 
 const cars=[
-{name:"LAMBORGHINI",speed:320,power:650,emoji:"🏎️"},
-{name:"FERRARI",speed:330,power:710,emoji:"🏎️"},
-{name:"PORSCHE",speed:290,power:500,emoji:"🚘"},
-{name:"BMW M4",speed:280,power:480,emoji:"🚙"},
-{name:"MERCEDES AMG",speed:300,power:550,emoji:"🚘"},
-{name:"NISSAN GT-R",speed:315,power:600,emoji:"🏎️"},
-{name:"TOYOTA SUPRA",speed:285,power:450,emoji:"🚗"},
-{name:"BUGATTI",speed:400,power:1000,emoji:"🏎️"}
+ ["LAMBORGHINI",320,650],
+ ["FERRARI",330,710],
+ ["PORSCHE",290,500],
+ ["BMW M4",280,480],
+ ["MERCEDES AMG",300,550],
+ ["NISSAN GT-R",315,600],
+ ["TOYOTA SUPRA",285,450],
+ ["BUGATTI",400,1000],
+ ["AUDI R8",310,620],
+ ["MCLAREN",350,750],
+ ["FORD MUSTANG",260,450],
+ ["CHEVROLET CAMARO",270,455],
+ ["DODGE CHARGER",280,500],
+ ["HONDA CIVIC",230,300],
+ ["SUBARU WRX",250,350],
+ ["MAZDA RX7",255,320],
+ ["KOENIGSEGG",420,1100],
+ ["ASTON MARTIN",310,600],
+ ["JAGUAR",290,550],
+ ["LEXUS",280,500]
 ];
 
-let selected=0;
-let selectedColor=0;
-let colors=["red","blue","white","black","orange","lime"];
+let selectedCar=0;
+let carColor="red";
+let carLevels={};
+let coins=1000;
+let races=0;
+let bestDistance=0;
+
+let saved=JSON.parse(localStorage.getItem("fextohRacing")||"{}");
+
+coins=saved.coins??1000;
+races=saved.races??0;
+bestDistance=saved.bestDistance??0;
+selectedCar=saved.selectedCar??0;
+carColor=saved.carColor??"red";
+carLevels=saved.carLevels??{};
+
+function saveData(){
+ localStorage.setItem("fextohRacing",JSON.stringify({
+ coins,races,bestDistance,selectedCar,carColor,carLevels
+ }));
+}
+
+function showScreen(id){
+ ["menu","garage","settings","profile"].forEach(x=>
+ document.getElementById(x).classList.add("hidden")
+ );
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function backMenu(){
+ saveData();
+ showScreen("menu");
+ updateMenu();
+}
+
+function updateMenu(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("welcome").textContent=
+ localStorage.getItem("fextohName")||"PLAYER 1";
+}
+
+function openGarage(){
+ showScreen("garage");
+ updateGarage();
+ startGarageScene();
+}
+
+function openSettings(){showScreen("settings")}
+function openProfile(){
+ showScreen("profile");
+ document.getElementById("profileCoins").textContent=coins;
+ document.getElementById("profileCar").textContent=cars[selectedCar][0];
+ document.getElementById("bestDistance").textContent=bestDistance.toFixed(2)+" KM";
+ document.getElementById("racesPlayed").textContent=races;
+ document.getElementById("playerName").value=localStorage.getItem("fextohName")||"";
+}
+
+function saveProfile(){
+ localStorage.setItem("fextohName",
+ document.getElementById("playerName").value||"PLAYER 1");
+ updateMenu();
+ alert("PROFILE SAVED!");
+}
 
 function updateGarage(){
- let car=cars[selected];
- document.getElementById("carName").textContent=car.name;
- document.getElementById("carSpeed").textContent=car.speed+" KM/H";
- document.getElementById("carPower").textContent=car.power+" HP";
- document.getElementById("carDisplay").style.color=colors[selectedColor];
- document.getElementById("carDisplay").firstChild.textContent=car.emoji;
+ let car=cars[selectedCar];
+ document.getElementById("carName").textContent=car[0];
+ document.getElementById("carDescription").textContent=
+ "SPORTS VEHICLE • LEVEL "+(carLevels[selectedCar]||1);
+ document.getElementById("carSpeed").textContent=car[1]+" KM/H";
+ document.getElementById("carPower").textContent=car[2]+" HP";
+ document.getElementById("carLevel").textContent=carLevels[selectedCar]||1;
+ document.getElementById("upgradeCost").textContent="300 COINS";
 }
 
 function nextCar(){
- selected=(selected+1)%cars.length;
+ selectedCar=(selectedCar+1)%cars.length;
  updateGarage();
+ saveData();
 }
 
 function previousCar(){
- selected=(selected-1+cars.length)%cars.length;
+ selectedCar=(selectedCar-1+cars.length)%cars.length;
+ updateGarage();
+ saveData();
+}
+
+function chooseColor(color){
+ carColor=color;
  updateGarage();
 }
 
-function changeColor(color){
- selectedColor=colors.indexOf(color);
+function upgradeCar(){
+ let level=carLevels[selectedCar]||1;
+ if(coins<300){alert("Not enough coins!");return}
+ if(level>=5){alert("Maximum upgrade reached!");return}
+ coins-=300;
+ carLevels[selectedCar]=level+1;
  updateGarage();
+ saveData();
 }
 
-updateGarage();
+function showHelp(){
+ alert("Use the steering wheel to turn. Hold ACCEL to drive. BRAKE to slow down. Use the camera button to change views. Select cars in the garage.");
+}
 
-// THREE.JS GAME
+// =================================
+// THREE.JS 3D ENGINE
+// =================================
 
-let scene,camera,renderer;
-let player,traffic=[];
-let wheels=[];
-let speed=0;
-let steering=0;
-let accelerator=false;
-let braking=false;
-let nitro=false;
+let scene,camera,renderer,player,garageRenderer,garageScene;
+let traffic=[],roadLines=[],trees=[];
+let gameRunning=false;
 let paused=false;
-let cameraMode=0;
-let gear="D";
-let distance=0;
-let roadLines=[];
-let lastTime=0;
+let speed=0,steering=0;
+let accelerating=false,braking=false,nitro=false,handbrake=false;
+let fuel=100,nitroFuel=100,distance=0;
+let gear="D",cameraMode=0;
+let lightsOn=false;
+let raceMode="free";
+let startTime=0,lastTime=0;
+let rpm=800;
+let audioContext=null,oscillator=null;
+let carWheels=[];
 
-const canvas=document.getElementById("gameCanvas");
+const gameCanvas=document.getElementById("gameCanvas");
 
-function createCar(color,scale=1){
+function makeCar(color,scale=1){
 
- const group=new THREE.Group();
+ let g=new THREE.Group();
 
  const paint=new THREE.MeshStandardMaterial({
- color:color,
- metalness:.7,
- roughness:.25
+ color:color,metalness:.65,roughness:.25
  });
 
  const glass=new THREE.MeshStandardMaterial({
- color:0x142638,
- metalness:.5,
- roughness:.15
+ color:0x132c43,metalness:.5,roughness:.15
  });
 
- const black=new THREE.MeshStandardMaterial({color:0x101010});
+ const rubber=new THREE.MeshStandardMaterial({color:0x111111});
+ const rim=new THREE.MeshStandardMaterial({color:0xbac1c9,metalness:.8});
 
- // Body
- let body=new THREE.Mesh(
- new THREE.BoxGeometry(1.8*scale,.55*scale,3.6*scale),
- paint
- );
- body.position.y=.75*scale;
- group.add(body);
-
- // Upper cabin
- let cabin=new THREE.Mesh(
- new THREE.BoxGeometry(1.35*scale,.65*scale,1.65*scale),
- glass
- );
- cabin.position.set(0,1.3*scale,-.15*scale);
- group.add(cabin);
-
- // Front bumper
- let front=new THREE.Mesh(
- new THREE.BoxGeometry(1.9*scale,.25*scale,.3*scale),
- paint
- );
- front.position.set(0,.55*scale,1.8*scale);
- group.add(front);
-
- // Headlights
- for(let x of [-.65,.65]){
- let light=new THREE.Mesh(
- new THREE.BoxGeometry(.35*scale,.15*scale,.08*scale),
- new THREE.MeshBasicMaterial({color:0xffffdd})
- );
- light.position.set(x,.82*scale,1.84*scale);
- group.add(light);
+ function box(w,h,d,mat,x,y,z){
+  let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);
+  g.add(m);
+  return m;
  }
 
- // Wheels
- wheels=[];
- for(let x of [-.95,.95]){
-  for(let z of [-1.1,1.1]){
-   let wheel=new THREE.Mesh(
-    new THREE.CylinderGeometry(.38*scale,.38*scale,.25*scale,20),
-    black
+ // Vehicle body
+ box(1.9*scale,.55*scale,3.8*scale,paint,0,.75*scale,0);
+
+ // Bonnet
+ box(1.85*scale,.2*scale,1.1*scale,paint,0,.94*scale,1.2*scale);
+
+ // Cabin
+ box(1.35*scale,.65*scale,1.7*scale,glass,0,1.3*scale,-.15*scale);
+
+ // Rear
+ box(1.8*scale,.3*scale,.4*scale,paint,0,.75*scale,-1.8*scale);
+
+ // Headlights and tail lights
+ for(let x of [-.7,.7]){
+  box(.35*scale,.15*scale,.08*scale,
+  new THREE.MeshBasicMaterial({color:0xffffdd}),
+  x,.8*scale,1.92*scale);
+
+  box(.35*scale,.15*scale,.08*scale,
+  new THREE.MeshBasicMaterial({color:0xff1111}),
+  x,.8*scale,-1.92*scale);
+ }
+
+ // Four wheels
+ carWheels=[];
+ for(let x of [-1,1]){
+  for(let z of [-1.2,1.2]){
+   let wheel=new THREE.Group();
+
+   let tyre=new THREE.Mesh(
+    new THREE.CylinderGeometry(.39*scale,.39*scale,.25*scale,20),
+    rubber
    );
-   wheel.rotation.z=Math.PI/2;
-   wheel.position.set(x,.4*scale,z);
-   group.add(wheel);
-   wheels.push(wheel);
+   tyre.rotation.z=Math.PI/2;
+   wheel.add(tyre);
+
+   let wheelRim=new THREE.Mesh(
+    new THREE.CylinderGeometry(.2*scale,.2*scale,.26*scale,12),
+    rim
+   );
+   wheelRim.rotation.z=Math.PI/2;
+   wheel.add(wheelRim);
+
+   wheel.position.set(x*scale,.4*scale,z*scale);
+   g.add(wheel);
+   carWheels.push(wheel);
   }
  }
 
- return group;
+ return g;
 }
 
-function initGame(){
+// =================================
+// GARAGE PREVIEW
+// =================================
+
+function startGarageScene(){
+
+ let c=document.getElementById("garageCanvas");
+ if(!window.THREE)return;
+
+ if(garageRenderer){
+  garageRenderer.dispose();
+ }
+
+ garageScene=new THREE.Scene();
+ garageScene.background=new THREE.Color(0x182c44);
+
+ let cam=new THREE.PerspectiveCamera(45,c.clientWidth/c.clientHeight,.1,100);
+ cam.position.set(5,3,6);
+ cam.lookAt(0,.5,0);
+
+ garageRenderer=new THREE.WebGLRenderer({canvas:c,antialias:true});
+ garageRenderer.setSize(c.clientWidth,c.clientHeight);
+
+ garageScene.add(new THREE.HemisphereLight(0xffffff,0x445566,2));
+
+ let light=new THREE.DirectionalLight(0xffffff,2);
+ light.position.set(5,8,5);
+ garageScene.add(light);
+
+ let floor=new THREE.Mesh(
+ new THREE.PlaneGeometry(100,100),
+ new THREE.MeshStandardMaterial({color:0x253c54})
+ );
+ floor.rotation.x=-Math.PI/2;
+ floor.position.y=-.03;
+ garageScene.add(floor);
+
+ let preview=makeCar(carColor);
+ garageScene.add(preview);
+
+ function renderPreview(){
+  if(document.getElementById("garage").classList.contains("hidden"))return;
+  preview.rotation.y+=.006;
+  garageRenderer.render(garageScene,cam);
+  requestAnimationFrame(renderPreview);
+ }
+ renderPreview();
+}
+
+// =================================
+// WORLD CREATION
+// =================================
+
+function initWorld(){
+
+ if(!window.THREE){
+  alert("3D library could not load. Check your internet connection.");
+  return false;
+ }
 
  scene=new THREE.Scene();
- scene.background=new THREE.Color(0x82b9e8);
- scene.fog=new THREE.Fog(0x82b9e8,35,180);
+
+ let weather=document.getElementById("weather").value;
+
+ scene.background=new THREE.Color(
+ weather==="night"?0x071323:weather==="rain"?0x657482:0x87b9e8
+ );
+
+ scene.fog=new THREE.Fog(scene.background,35,180);
 
  camera=new THREE.PerspectiveCamera(
- 70,window.innerWidth/window.innerHeight,.1,300
+  70,innerWidth/innerHeight,.1,400
  );
 
  renderer=new THREE.WebGLRenderer({
- canvas:canvas,
- antialias:true
+ canvas:gameCanvas,antialias:true
  });
 
- renderer.setSize(window.innerWidth,window.innerHeight);
- renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+ let quality=document.getElementById("quality").value;
+ renderer.setPixelRatio(
+ quality==="low"?1:Math.min(devicePixelRatio,1.5)
+ );
+ renderer.setSize(innerWidth,innerHeight);
 
- // Lighting
- scene.add(new THREE.HemisphereLight(0xffffff,0x445533,2));
+ let ambient=new THREE.HemisphereLight(0xffffff,0x334455,1.8);
+ scene.add(ambient);
 
  let sun=new THREE.DirectionalLight(0xffffff,1.5);
- sun.position.set(-20,40,30);
+ sun.position.set(-20,50,20);
  scene.add(sun);
 
  // Ground
+ let groundColor=
+ document.getElementById("environment").value==="desert"?0xb59a65:0x37733b;
+
  let ground=new THREE.Mesh(
- new THREE.PlaneGeometry(300,400),
- new THREE.MeshStandardMaterial({color:0x377c36})
+ new THREE.PlaneGeometry(400,500),
+ new THREE.MeshStandardMaterial({color:groundColor})
  );
  ground.rotation.x=-Math.PI/2;
- ground.position.z=-100;
+ ground.position.z=-120;
  scene.add(ground);
 
  // Road
  let road=new THREE.Mesh(
- new THREE.PlaneGeometry(15,400),
- new THREE.MeshStandardMaterial({color:0x292d33})
+ new THREE.PlaneGeometry(16,500),
+ new THREE.MeshStandardMaterial({color:0x292d33,roughness:1})
  );
  road.rotation.x=-Math.PI/2;
- road.position.set(0,.02,-100);
+ road.position.set(0,.02,-120);
  scene.add(road);
 
- // Road borders
- for(let x of [-7.7,7.7]){
- let border=new THREE.Mesh(
- new THREE.BoxGeometry(.25,.15,400),
- new THREE.MeshStandardMaterial({color:0xffffff})
- );
- border.position.set(x,.12,-100);
- scene.add(border);
- }
-
- // Lane lines
- roadLines=[];
- for(let z=0;z>-400;z-=12){
-  let line=new THREE.Mesh(
-   new THREE.BoxGeometry(.18,.04,5),
-   new THREE.MeshBasicMaterial({color:0xffffff})
-  );
-  line.position.set(0,.07,z);
-  scene.add(line);
-  roadLines.push(line);
- }
-
- // Roadside trees
- for(let i=0;i<45;i++){
-  for(let side of [-1,1]){
-   let z=-i*9;
-   let tree=new THREE.Group();
-
-   let trunk=new THREE.Mesh(
-    new THREE.CylinderGeometry(.18,.25,2,8),
-    new THREE.MeshStandardMaterial({color:0x654321})
-   );
-   trunk.position.y=1;
-   tree.add(trunk);
-
-   let leaves=new THREE.Mesh(
-    new THREE.ConeGeometry(1.5,3.5,8),
-    new THREE.MeshStandardMaterial({color:0x145c28})
-   );
-   leaves.position.y=3.2;
-   tree.add(leaves);
-
-   tree.position.set(side*(11+Math.random()*5),0,z);
-   scene.add(tree);
-  }
- }
-
- // Player car
- player=createCar(colors[selectedColor]);
- player.position.set(0,0,4);
- scene.add(player);
-
- // Traffic cars
- traffic=[];
- for(let i=0;i<7;i++){
-  let trafficCar=createCar(
-   [0xeeeeee,0x2244aa,0xcc2222,0x222222][i%4],
-   .85
-  );
-  trafficCar.position.set([-4.5,0,4.5][Math.floor(Math.random()*3)],0,-40-i*35);
-  scene.add(trafficCar);
-  traffic.push(trafficCar);
- }
-
- updateCamera();
-}
-
-// GAME START
-
-function startGame(){
-
- document.getElementById("garage").style.display="none";
- document.getElementById("game").style.display="block";
-
- document.getElementById("message").textContent="GO! 🏁";
- document.getElementById("raceCar").textContent=cars[selected].name;
-
- speed=0;
- distance=0;
- paused=false;
-
- initGame();
-
- lastTime=performance.now();
- requestAnimationFrame(animate);
-
- setTimeout(()=>{
-  if(!paused){
-   document.getElementById("message").textContent="";
-  }
- },1800);
-}
-
-// CAMERA
-
-function updateCamera(){
-
- if(!player)return;
-
- if(cameraMode===0){
-  camera.position.set(
-   player.position.x,
-   5.5,
-   player.position.z+9
-  );
-  camera.lookAt(
-   player.position.x,
-   1,
-   player.position.z-12
-  );
- }else{
-  camera.position.set(
-   player.position.x,
-   2.5,
-   player.position.z-1.5
-  );
-  camera.lookAt(
-   player.position.x,
-   1.3,
-   player.position.z-35
-  );
- }
-}
-
-function changeCamera(){
- cameraMode=(cameraMode+1)%2;
-}
-
-// GEAR
-
-function setGear(g){
- gear=g;
-
- document.getElementById("gearDisplay").textContent="GEAR: "+g;
-
- document.querySelectorAll("#gear button").forEach(b=>{
- b.classList.toggle("selected",b.textContent===g);
- });
-}
-
-// INPUT CONTROLS
-
-function holdButton(id,callback){
- let el=document.getElementById(id);
-
- el.addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  el.setPointerCapture(e.pointerId);
-  el.classList.add("active");
-  callback(true);
- });
-
- ["pointerup","pointercancel","lostpointercapture"].forEach(event=>{
-  el.addEventListener(event,()=>{
-   el.classList.remove("active");
-   callback(false);
-  });
- });
-}
-
-holdButton("accelerator",v=>accelerator=v);
-holdButton("brake",v=>braking=v);
-holdButton("nitro",v=>nitro=v);
-
-// Steering wheel
-
-const steeringWheel=document.getElementById("steering");
-
-let steeringStart=0;
-
-steeringWheel.addEventListener("pointerdown",e=>{
- steeringStart=e.clientX;
- steeringWheel.setPointerCapture(e.pointerId);
-});
-
-steeringWheel.addEventListener("pointermove",e=>{
- if(e.buttons){
-  steering=THREE.MathUtils.clamp(
-   (e.clientX-steeringStart)/50,-1,1
-  );
-  steeringWheel.style.transform=
-   `rotate(${steering*180}deg)`;
- }
-});
-
-function resetSteering(){
- steering=0;
- steeringWheel.style.transform="rotate(0deg)";
-}
-
-steeringWheel.addEventListener("pointerup",resetSteering);
-steeringWheel.addEventListener("pointercancel",resetSteering);
-
-// KEYBOARD CONTROLS
-
-document.addEventListener("keydown",e=>{
- if(e.key==="ArrowUp"||e.key==="w")accelerator=true;
- if(e.key==="ArrowDown"||e.key==="s")braking=true;
- if(e.key==="ArrowLeft"||e.key==="a")steering=-1;
- if(e.key==="ArrowRight"||e.key==="d")steering=1;
-});
-
-document.addEventListener("keyup",e=>{
- if(e.key==="ArrowUp"||e.key==="w")accelerator=false;
- if(e.key==="ArrowDown"||e.key==="s")braking=false;
- if(["ArrowLeft","ArrowRight","a","d"].includes(e.key))steering=0;
-});
-
-// GAME LOOP
-
-function animate(time){
-
- requestAnimationFrame(animate);
-
- if(!scene||paused)return;
-
- let dt=Math.min((time-lastTime)/1000,.04);
- lastTime=time;
-
- let maxSpeed=cars[selected].speed;
-
- if(gear==="D"&&accelerator){
-  speed+=55*dt;
- }
-
- if(gear==="R"&&accelerator){
-  speed-=35*dt;
- }
-
- if(gear==="N"){
-  speed*=.99;
- }
-
- if(braking){
-  speed-=100*dt;
- }
-
- if(!accelerator&&!braking){
-  speed-=12*dt;
- }
-
- if(nitro&&gear==="D"){
-  speed+=90*dt;
- }
-
- speed=THREE.MathUtils.clamp(speed,-35,maxSpeed);
-
- // Steering response
- player.position.x+=steering*dt*(2+Math.abs(speed)*.035);
-
- player.position.x=THREE.MathUtils.clamp(
- player.position.x,-5.5,5.5
- );
-
- // Move wheels
- wheels.forEach(w=>{
-  w.rotation.x+=speed*dt*.08;
- });
-
- // Road movement
- roadLines.forEach(line=>{
-  line.position.z+=speed*dt*.5;
-  if(line.position.z>10){
-   line.position.z-=400;
-  }
- });
-
- // Traffic movement
- traffic.forEach(car=>{
-
-  car.position.z+=speed*dt*.5+8*dt;
-
-  if(car.position.z>12){
-   car.position.z=-180-Math.random()*80;
-   car.position.x=[-4.5,0,4.5][Math.floor(Math.random()*3)];
-  }
-
-  // Collision detection
-  if(
-   Math.abs(car.position.z-player.position.z)<2.8&&
-   Math.abs(car.position.x-player.position.x)<1.6
-  ){
-   speed*=.95;
-   document.getElementById("message").textContent="⚠ TRAFFIC!";
-  }
- });
-
- // Nitro effect
- if(nitro&&speed>20){
-  player.position.y=.05+Math.sin(time*.03)*.04;
- }else{
-  player.position.y=0;
- }
-
- distance+=Math.max(speed,0)*dt/3600;
-
- document.getElementById("speed").textContent=
- Math.round(Math.abs(speed));
-
- document.getElementById("distance").textContent=
- distance.toFixed(2)+" KM";
-
- updateCamera();
-
- renderer.render(scene,camera);
-}
-
-// PAUSE
-
-function togglePause(){
-
- paused=!paused;
-
- document.getElementById("pauseBtn").textContent=
- paused?"▶ RESUME":"⏸ PAUSE";
-
- document.getElementById("message").textContent=
- paused?"GAME PAUSED":"";
-
- if(!paused){
-  lastTime=performance.now();
-  requestAnimationFrame(animate);
- }
-}
-
-// GARAGE
-
-function goGarage(){
-
- paused=true;
- speed=0;
-
- document.getElementById("game").style.display="none";
- document.getElementById("garage").style.display="flex";
-}
-
-// SCREEN RESIZE
-
-window.addEventListener("resize",()=>{
- if(!camera||!renderer)return;
-
- camera.aspect=window.innerWidth/window.innerHeight;
- camera.updateProjectionMatrix();
-
- renderer.setSize(window.innerWidth,window.innerHeight);
-});
-
-</script></body>
-  </html>
+ // Road boundaries
+ for(let x of [-8,8]){
+  let border=new THREE.Mesh(
+  
